@@ -3,7 +3,13 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 
-export default function ScratchCard({ doiName }: { doiName: string }) {
+export default function ScratchCard({
+  doiName,
+  mode = "valentine",
+}: {
+  doiName: string;
+  mode?: "valentine" | "birthday" | "apology";
+}) {
   const [isScratchedEnough, setIsScratchedEnough] = useState(false);
   const [isAccepted, setIsAccepted] = useState(false);
   const [noButtonPos, setNoButtonPos] = useState({ x: 0, y: 0 });
@@ -227,7 +233,11 @@ export default function ScratchCard({ doiName }: { doiName: string }) {
       {isScratchedEnough && !isAccepted && (
         <div className="mt-10 text-center animate-fade-in relative">
           <p className="text-rose-600 font-black text-lg uppercase tracking-tighter mb-4">
-            Mau jadi Valentine aku? 🌹
+            {mode === "birthday"
+              ? "Selamat ulang tahun! 🎂"
+              : mode === "apology"
+                ? "Maafin aku ya? 🙏"
+                : "Mau jadi Valentine aku? 🌹"}
           </p>
           <div className="flex gap-4 justify-center items-center h-20">
             <button
@@ -258,7 +268,11 @@ export default function ScratchCard({ doiName }: { doiName: string }) {
               SUDAH KUTEBAK! ❤️
             </h1>
             <p className="text-rose-100 text-xl font-medium">
-              Sampai jumpa di hari Valentine, {doiName}! ✨
+              {mode === "birthday"
+                ? `Happy Birthday, ${doiName}! 🎂✨`
+                : mode === "apology"
+                  ? `Terima kasih sudah memaafkan, ${doiName}! 🙏✨`
+                  : `Sampai jumpa di hari Valentine, ${doiName}! ✨`}
             </p>
             <p className="text-rose-200 text-sm mt-2 font-bold uppercase tracking-widest">
               - Dari Pengagum Rahasiamu -

@@ -3,7 +3,13 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 
-export default function SpotifyPlayer({ doiName }: { doiName: string }) {
+export default function SpotifyPlayer({
+  doiName,
+  mode = "valentine",
+}: {
+  doiName: string;
+  mode?: "valentine" | "birthday" | "apology";
+}) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
@@ -333,7 +339,11 @@ export default function SpotifyPlayer({ doiName }: { doiName: string }) {
         <div className="flex justify-between items-end mb-8">
           <div className="space-y-1">
             <h2 className="text-2xl font-bold text-white tracking-tight">
-              Will you be my Valentine?
+              {mode === "birthday"
+                ? "Happy Birthday to You! 🎂"
+                : mode === "apology"
+                  ? "I'm Sorry, Forgive Me? 🙏"
+                  : "Will you be my Valentine?"}
             </h2>
             <p className="text-white/60 font-medium text-lg">
               {currentNickname || "My Special Someone"}
@@ -468,7 +478,11 @@ export default function SpotifyPlayer({ doiName }: { doiName: string }) {
           </p>
           <p className="text-rose-100 font-medium text-sm leading-relaxed italic font-serif">
             &quot;Aku bikin kode ini khusus buat kamu, {doiName}. Mau gak jadi
-            Valentine aku?&quot;
+            {mode === "birthday"
+              ? `Selamat ulang tahun, ${doiName || "kamu"}! 🎂"`
+              : mode === "apology"
+                ? `Maafin aku ya, ${doiName || "kamu"}? 🙏"`
+                : `Valentine aku?&quot;`}
           </p>
         </div>
       </div>

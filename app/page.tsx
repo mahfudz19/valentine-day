@@ -13,31 +13,40 @@ import SlotMachine from "./model/slot-machine";
 import HeartbeatMonitor from "./model/heartbeat-monitor";
 import MessageDecoder from "./model/message-decoder";
 
+type Mode = "valentine" | "birthday" | "apology";
+const VALID_MODES: ReadonlySet<string> = new Set<Mode>([
+  "valentine",
+  "birthday",
+  "apology",
+]);
+
 function ValentineContent() {
   const searchParams = useSearchParams();
   const doiName =
     searchParams.get("doi") || process.env.NEXT_PUBLIC_DOI_NAME || "";
+  const rawMode = searchParams.get("mode") || "valentine";
+  const mode: Mode = VALID_MODES.has(rawMode) ? (rawMode as Mode) : "valentine";
   const [modelIndex, setModelIndex] = useState<number | null>(null);
 
   // Ambil nama dari query parameter ?doi=, jika tidak ada pakai env
 
-  // Daftar model yang tersedia (tambah model baru di sini)
+  // ponytail: semua mode masih pakai daftar model yang sama; pisahkan per mode jika komponen khusus birthday/apology sudah dibuat
   const models = [
-    <ButtonBigger key="bigger" doiName={doiName} />,
-    <MovingButton key="moving" doiName={doiName} />,
-    <LoveLetter key="letter" doiName={doiName} />,
-    <IgPoll key="igpoll" doiName={doiName} />,
-    <TinderMatch key="tinder" doiName={doiName} />,
-    <SpotifyPlayer key="spotify" doiName={doiName} />,
-    <ScratchCard key="scratch" doiName={doiName} />,
-    <SlotMachine key="slot" doiName={doiName} />,
-    <HeartbeatMonitor key="heartbeat" doiName={doiName} />,
-    <MessageDecoder key="decoder" doiName={doiName} />,
+    <ButtonBigger key="bigger" doiName={doiName} mode={mode} />,
+    <MovingButton key="moving" doiName={doiName} mode={mode} />,
+    <LoveLetter key="letter" doiName={doiName} mode={mode} />,
+    <IgPoll key="igpoll" doiName={doiName} mode={mode} />,
+    <TinderMatch key="tinder" doiName={doiName} mode={mode} />,
+    <SpotifyPlayer key="spotify" doiName={doiName} mode={mode} />,
+    <ScratchCard key="scratch" doiName={doiName} mode={mode} />,
+    <SlotMachine key="slot" doiName={doiName} mode={mode} />,
+    <HeartbeatMonitor key="heartbeat" doiName={doiName} mode={mode} />,
+    <MessageDecoder key="decoder" doiName={doiName} mode={mode} />,
   ];
 
   useEffect(() => {
     const frameId = requestAnimationFrame(() => {
-      const storageKey = "valentine_model_pool";
+      const storageKey = `valentine_model_pool_${mode}`;
       let pool: number[] = [];
 
       try {
@@ -68,7 +77,7 @@ function ValentineContent() {
       setModelIndex(nextIndex);
     });
     return () => cancelAnimationFrame(frameId);
-  }, [models.length]);
+  }, [models.length, mode]);
 
   if (modelIndex === null) {
     return <div className="min-h-screen bg-pink-50" />;

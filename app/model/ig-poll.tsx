@@ -3,7 +3,13 @@
 import { useState } from "react";
 import Image from "next/image";
 
-export default function IgPoll({ doiName }: { doiName: string }) {
+export default function IgPoll({
+  doiName,
+  mode = "valentine",
+}: {
+  doiName: string;
+  mode?: "valentine" | "birthday" | "apology";
+}) {
   const [voted, setVoted] = useState<"yes" | "no" | null>(null);
   const [shake, setShake] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
@@ -82,7 +88,11 @@ export default function IgPoll({ doiName }: { doiName: string }) {
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3/4 z-30">
           <div className="bg-white text-black rounded-xl p-6 shadow-xl text-center transform -rotate-2">
             <h2 className="text-xl font-bold mb-6 font-serif">
-              {doiName ? `${doiName}, v` : "V"}alentine nanti jalan yuk? 🥺👉👈
+              {mode === "birthday"
+                ? `${doiName ? `${doiName}, h` : "H"}appy Birthday! Traktiran dong? 🎂🎉`
+                : mode === "apology"
+                  ? `${doiName ? `${doiName}, m` : "M"}aafin aku ya? Pliss 🙏🥺`
+                  : `${doiName ? `${doiName}, v` : "V"}alentine nanti jalan yuk? 🥺👉👈`}
             </h2>
 
             <div className="flex flex-col gap-3">

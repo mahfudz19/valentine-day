@@ -3,7 +3,13 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 
-export default function LoveLetter({ doiName }: { doiName: string }) {
+export default function LoveLetter({
+  doiName,
+  mode = "valentine",
+}: {
+  doiName: string;
+  mode?: "valentine" | "birthday" | "apology";
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const [yesPressed, setYesPressed] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -33,7 +39,11 @@ export default function LoveLetter({ doiName }: { doiName: string }) {
             Yippie! ❤️
           </h2>
           <p className="text-rose-400 italic">
-            Sampai ketemu di hari Valentine! ✨
+            {mode === "birthday"
+              ? "Happy Birthday! Wish you all the best! 🎂✨"
+              : mode === "apology"
+                ? "Terima kasih sudah memaafkan! 🙏✨"
+                : "Sampai ketemu di hari Valentine! ✨"}
           </p>
         </div>
       </div>
@@ -89,7 +99,11 @@ export default function LoveLetter({ doiName }: { doiName: string }) {
                 />
               </div>
               <h3 className="text-xl font-serif font-bold text-rose-800">
-                For {doiName || "You"}...
+                {mode === "birthday"
+                  ? `Happy Birthday ${doiName || "You"}! 🎂`
+                  : mode === "apology"
+                    ? `Maaf ya ${doiName || "You"}... 🥺`
+                    : `For ${doiName || "You"}...`}
               </h3>
               <p className="text-rose-600/80 text-sm italic leading-relaxed">
                 &quot;Boleh nggak kalau Valentine nanti kita buat kenangan

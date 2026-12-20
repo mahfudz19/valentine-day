@@ -3,7 +3,13 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 
-export default function TinderMatch({ doiName }: { doiName: string }) {
+export default function TinderMatch({
+  doiName,
+  mode = "valentine",
+}: {
+  doiName: string;
+  mode?: "valentine" | "birthday" | "apology";
+}) {
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const [matched, setMatched] = useState(false);

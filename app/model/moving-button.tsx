@@ -101,7 +101,13 @@ const Button = () => {
   );
 };
 
-export default function MovingButton({ doiName }: { doiName: string }) {
+export default function MovingButton({
+  doiName,
+  mode = "valentine",
+}: {
+  doiName: string;
+  mode?: "valentine" | "birthday" | "apology";
+}) {
   const [yesPressed, setYesPressed] = useState(false);
 
   return (
@@ -153,7 +159,11 @@ export default function MovingButton({ doiName }: { doiName: string }) {
                 Hai{doiName ? ` ${doiName}` : ""}, ada waktu bentar?
               </h1>
               <p className="text-rose-600/70 text-base font-medium leading-relaxed px-2">
-                Kayaknya bakal seru kalau kita jalan pas Valentine nanti.
+                {mode === "birthday"
+                  ? "Selamat ulang tahun! Ayo rayain bareng hari ini."
+                  : mode === "apology"
+                    ? "Aku mau minta maaf banget soal kemarin. Boleh baikan?"
+                    : "Kayaknya bakal seru kalau kita jalan pas Valentine nanti."}
                 Gimana, mau nggak? 😊
               </p>
             </div>

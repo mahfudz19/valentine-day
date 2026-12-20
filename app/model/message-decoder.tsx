@@ -2,8 +2,19 @@
 
 import { useState, useEffect } from "react";
 
-export default function MessageDecoder({ doiName }: { doiName: string }) {
-  const secretMessage = `Aku mencintaimu lebih dari kata-kata yang bisa didekodekan, ${doiName}. ❤️`;
+export default function MessageDecoder({
+  doiName,
+  mode = "valentine",
+}: {
+  doiName: string;
+  mode?: "valentine" | "birthday" | "apology";
+}) {
+  const secretMessage =
+    mode === "birthday"
+      ? `Selamat ulang tahun, ${doiName || "kamu"}! Semoga semua impianmu tercapai. 🎂`
+      : mode === "apology"
+        ? `Maafin aku ya, ${doiName || "kamu"}. Aku janji akan jadi lebih baik lagi. 🙏`
+        : `Aku mencintaimu lebih dari kata-kata yang bisa didekodekan, ${doiName}. ❤️`;
   const [sliderValue, setSliderValue] = useState(0);
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [displayMessage, setDisplayMessage] = useState("");

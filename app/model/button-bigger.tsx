@@ -3,7 +3,13 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 
-export default function ButtonBigger({ doiName }: { doiName: string }) {
+export default function ButtonBigger({
+  doiName,
+  mode = "valentine",
+}: {
+  doiName: string;
+  mode?: "valentine" | "birthday" | "apology";
+}) {
   const [noCount, setNoCount] = useState(0);
   const [yesPressed, setYesPressed] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -109,7 +115,11 @@ export default function ButtonBigger({ doiName }: { doiName: string }) {
             Yeeayyy!!! Makasih ya{doiName ? ` ${doiName}` : ""}! 😊 ❤️
           </h2>
           <p className="text-rose-700/80 font-medium italic">
-            Kabari ya buat Valentine nanti! ✨
+            {mode === "birthday"
+              ? "Selamat ulang tahun! Semoga harimu indah! 🎂"
+              : mode === "apology"
+                ? "Makasih udah mau maafin aku ya! 🙏✨"
+                : "Kabari ya buat Valentine nanti! ✨"}
           </p>
         </div>
 
@@ -196,7 +206,11 @@ export default function ButtonBigger({ doiName }: { doiName: string }) {
             className="rounded-2xl shadow-lg mb-8 mx-auto"
           />
           <h1 className="text-3xl font-bold mb-8 text-rose-700 leading-tight">
-            {doiName ? `${doiName}, mau` : "Mau"} jadi Valentine-ku? 🌹
+            {mode === "birthday"
+              ? `Selamat ulang tahun${doiName ? `, ${doiName}` : ""}! Mau tiup lilin bareng? 🎂`
+              : mode === "apology"
+                ? `${doiName ? `${doiName}, maafin` : "Maafin"} aku ya? 🥺🙏`
+                : `${doiName ? `${doiName}, mau` : "Mau"} jadi Valentine-ku? 🌹`}
           </h1>
           <div className="flex flex-col items-center gap-4">
             <button

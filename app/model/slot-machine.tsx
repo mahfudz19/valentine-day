@@ -5,7 +5,13 @@ import { useState } from "react";
 const ICONS = ["💖", "💍", "🌹", "🍫", "💌", "✨"];
 const JACKPOT_ICON = "💖";
 
-export default function SlotMachine({ doiName }: { doiName: string }) {
+export default function SlotMachine({
+  doiName,
+  mode = "valentine",
+}: {
+  doiName: string;
+  mode?: "valentine" | "birthday" | "apology";
+}) {
   const [reels, setReels] = useState(["✨", "✨", "✨"]);
   const [isSpinning, setIsSpinning] = useState(false);
   const [spinCount, setSpinCount] = useState(0);

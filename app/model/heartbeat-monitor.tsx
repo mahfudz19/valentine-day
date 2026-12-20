@@ -2,7 +2,13 @@
 
 import { useState, useEffect, useRef } from "react";
 
-export default function HeartbeatMonitor({ doiName }: { doiName: string }) {
+export default function HeartbeatMonitor({
+  doiName,
+  mode = "valentine",
+}: {
+  doiName: string;
+  mode?: "valentine" | "birthday" | "apology";
+}) {
   const [isScanning, setIsScanning] = useState(false);
   const [scanProgress, setScanProgress] = useState(0);
   const [isCompleted, setIsCompleted] = useState(false);
