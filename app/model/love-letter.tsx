@@ -106,9 +106,11 @@ export default function LoveLetter({
                     : `For ${doiName || "You"}...`}
               </h3>
               <p className="text-rose-600/80 text-sm italic leading-relaxed">
-                &quot;Boleh nggak kalau Valentine nanti kita buat kenangan
-                bareng{doiName ? ` sama ${doiName}` : ""}? I promise it will be
-                fun!&quot;
+                {mode === "birthday"
+                  ? `"Selamat ulang tahun${doiName ? `, ${doiName}` : ""}! Semoga semua harapanmu tercapai dan hari ini penuh kebahagiaan!"`
+                  : mode === "apology"
+                    ? `"Aku minta maaf atas kesalahanku kemarin${doiName ? `, ${doiName}` : ""}. Boleh kita baikan lagi?"`
+                    : `"Boleh nggak kalau Valentine nanti kita buat kenangan bareng${doiName ? ` sama ${doiName}` : ""}? I promise it will be fun!"`}
               </p>
 
               <div className="flex flex-col gap-2 pt-2">

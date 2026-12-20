@@ -190,7 +190,11 @@ export default function SlotMachine({
 
             <div className="space-y-4">
               <button className="w-full bg-white text-rose-600 py-5 rounded-full font-black text-xl shadow-[0_20px_40px_rgba(255,255,255,0.2)] hover:scale-105 active:scale-95 transition-all">
-                BE MY VALENTINE? 💍
+                {mode === "birthday"
+                  ? "HAPPY BIRTHDAY! 🎂"
+                  : mode === "apology"
+                    ? "MAAFIN AKU YA? 🙏"
+                    : "BE MY VALENTINE? 💍"}
               </button>
             </div>
           </div>

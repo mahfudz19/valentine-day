@@ -190,21 +190,31 @@ export default function SpotifyPlayer({
   };
 
   const handleShuffle = () => {
-    const nicknames = [
-      doiName,
-      "Sayangku ❤️",
-      "Si Paling Cantik ✨",
-      "Masa Depanku 💍",
-      "Rumahku 🏠",
-      "Semestaku 🌌",
-      "Moodbooster-ku ⚡",
-    ];
+    const nicknames =
+      mode === "birthday"
+        ? [doiName, "Birthday Star ⭐", "Si Paling Spesial 🎂", "Bestie Terbaik ✨"]
+        : mode === "apology"
+          ? [doiName, "Yang Tersabar 🙏", "Teman Baikku ✨", "Maafin Aku Ya 🥺"]
+          : [
+              doiName,
+              "Sayangku ❤️",
+              "Si Paling Cantik ✨",
+              "Masa Depanku 💍",
+              "Rumahku 🏠",
+              "Semestaku 🌌",
+              "Moodbooster-ku ⚡",
+            ];
     const filtered = nicknames.filter((n) => n !== currentNickname);
     const random = filtered[Math.floor(Math.random() * filtered.length)];
     setCurrentNickname(random);
 
     setNotification({
-      message: `Panggilan sayang diubah jadi: ${random}`,
+      message:
+        mode === "birthday"
+          ? `Panggilan spesial diubah jadi: ${random}`
+          : mode === "apology"
+            ? `Panggilan diubah jadi: ${random}`
+            : `Panggilan sayang diubah jadi: ${random}`,
       visible: true,
     });
 
@@ -231,7 +241,12 @@ export default function SpotifyPlayer({
 
   const handleRepeatClick = () => {
     setNotification({
-      message: "Cinta aku ke kamu emang gak ada tombol stop-nya! ♾️",
+      message:
+        mode === "birthday"
+          ? "Doa terbaik buat kamu gak ada tombol stop-nya! 🎂"
+          : mode === "apology"
+            ? "Permintaan maafku tulus dan gak bakal berhenti sampai dimaafin! 🙏"
+            : "Cinta aku ke kamu emang gak ada tombol stop-nya! ♾️",
       visible: true,
     });
 
@@ -242,15 +257,28 @@ export default function SpotifyPlayer({
   };
 
   const showNextMessage = () => {
-    const messages = [
-      "Gak bisa di-skip, sayang! ❤️",
-      "Cinta kita lagi on loop di hati aku. ♾️",
-      "Lagu selanjutnya: Masa depan kita berdua. ✨",
-      "Error: Terlalu sayang buat dilewati. 🚫",
-      "Kenapa mau skip? Bagian terbaiknya baru mulai! 🎵",
-      "Maaf, lagu ini dikhususkan cuma buat kamu. 💌",
-      "Eits, dengerin dulu sampai habis! ✋",
-    ];
+    const messages =
+      mode === "birthday"
+        ? [
+            "Gak bisa di-skip, ini hari spesialmu! 🎂",
+            "Semoga panjang umur dan sehat selalu! ✨",
+            "Dengerin dulu lagu ulang tahunnya sampai habis! 🎵",
+          ]
+        : mode === "apology"
+          ? [
+              "Jangan di-skip dulu, aku beneran minta maaf! 🙏",
+              "Aku janji bakal berubah jadi lebih baik. ✨",
+              "Dengerin dulu ya, jangan marah lagi. 🥺",
+            ]
+          : [
+              "Gak bisa di-skip, sayang! ❤️",
+              "Cinta kita lagi on loop di hati aku. ♾️",
+              "Lagu selanjutnya: Masa depan kita berdua. ✨",
+              "Error: Terlalu sayang buat dilewati. 🚫",
+              "Kenapa mau skip? Bagian terbaiknya baru mulai! 🎵",
+              "Maaf, lagu ini dikhususkan cuma buat kamu. 💌",
+              "Eits, dengerin dulu sampai habis! ✋",
+            ];
     const randomMessage = messages[Math.floor(Math.random() * messages.length)];
 
     // Bersihkan timeout lama jika ada klik baru sebelum 3 detik

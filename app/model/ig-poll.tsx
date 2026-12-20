@@ -67,7 +67,11 @@ export default function IgPoll({
             <span className="text-sm font-bold drop-shadow-md">
               {doiName
                 ? doiName.toLowerCase().replace(/\s+/g, "_")
-                : "your_crush"}
+                : mode === "birthday"
+                  ? "birthday_star"
+                  : mode === "apology"
+                    ? "forgive_me"
+                    : "your_crush"}
             </span>
             <span className="text-xs text-gray-200 drop-shadow-md">2h ago</span>
           </div>
